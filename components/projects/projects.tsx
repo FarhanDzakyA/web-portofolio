@@ -1,11 +1,13 @@
 import {
   ArrowRight,
-  Bot,
-  Compass,
-  Layers,
-  LineChart,
-  Sparkles,
-  Wand2,
+  ArrowUpRight,
+  BrainCircuit,
+  Cake,
+  Lock,
+  Package,
+  Server,
+  Wallet,
+  Warehouse,
 } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import Image from "next/image";
@@ -25,94 +27,111 @@ type Project = {
   iconLabel: string;
   title: string;
   description: string;
-  meta: string;
+  techStack: string;
   imageRatio: number;
   image: string;
   imageAlt: string;
+  githubUrl?: string;
+  repositoryVisibility: "public" | "private";
 };
 
 const PROJECTS: Project[] = [
   {
-    id: "loom",
-    icon: Sparkles,
-    iconLabel: "LOOM",
+    id: "sikebas",
+    icon: Server,
+    iconLabel: "SIKEBAS RESTful API Prototype",
     title:
-      "An AI writing companion that thinks alongside you, allowing you to capture ideas, edits, and drafts in one focused space.",
+      "A RESTful API prototype for tuition fee relief and exemption application.",
     description:
-      "I designed Loom, a focused writing surface where ideas, edits, and drafts coexist without the chat clutter.",
-    meta: "Design Engineer, 2024",
-    imageRatio: 752 / 497,
-    image:
-      "https://cdn.dribbble.com/userupload/46128964/file/b92b9d268dd928642ca94bd49e32923a.jpg?resize=752x497&vertical=center",
-    imageAlt: "Loom AI writing companion mockup",
+      "Developed as an undergraduate thesis project, this RESTful API provides 11 endpoints to support student-side tuition fee relief and exemption application workflows, with JWT-based authentication and OpenAPI documentation.",
+    techStack:
+      "Laravel · JWT · PostgreSQL · OpenAPI · Swagger UI",
+    imageRatio: 16 / 9,
+    image: "/projects/SIKEBAS_RESTfulAPI.webp",
+    imageAlt: "SIKEBAS RESTful API documentation and showcase.",
+    githubUrl: "",
+    repositoryVisibility: "private",
   },
   {
-    id: "atlas",
-    icon: Compass,
-    iconLabel: "Atlas Studio",
-    title: "A two week brand and product sprint for a creative studio.",
-    description:
-      "End to end identity, marketing site, and a small product surface designed to feel quietly confident across every touchpoint.",
-    meta: "Product & Brand Designer, 2025",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/24599416/file/original-1ae5075dcd129aebb16bdbca24b41ac7.png?resize=1024x768&vertical=center",
-    imageAlt: "Atlas Studio brand and product sprint mockup",
-  },
-  {
-    id: "rhythm",
-    icon: LineChart,
-    iconLabel: "Rhythm",
-    title: "Calm analytics for indie founders.",
-    description:
-      "A weekly digest that turns raw product data into a simple narrative. Built so you can read it on a Sunday with coffee.",
-    meta: "Founder & Designer, 2024",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/47357856/file/75841fa59f32f05ca6c5ddf02d08dfe6.png?resize=1024x768&vertical=center",
-    imageAlt: "Rhythm calm analytics mockup",
-  },
-  {
-    id: "groove",
-    icon: Wand2,
-    iconLabel: "Groove",
+    id: "sparcom",
+    icon: Package,
+    iconLabel: "SPARCOM",
     title:
-      "Reimagining the booking flow for a music school, asisting thousands of students in finding the right lessons.",
+      "A web-based inventory management system for operational needs.",
     description:
-      "I led a redesign of the lesson booking experience, cutting drop off in half and making the schedule feel like a calendar people actually want to open.",
-    meta: "Lead Designer, 2023",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/43955214/file/original-d4cde1de803e84b97d8892e3444c04b0.png?resize=1024x768&vertical=center",
-    imageAlt: "Groove music school booking flow mockup",
+      "Developed during an internship at PGNCOM's Lampung Regional Office, Labuhan Maringgai Site. SPARCOM is designed to simplify inventory management and support day-to-day operational activities, through a centralized web application.",
+    techStack:
+      "Laravel · HTML · CSS · JavaScript · Bootstrap · MySQL",
+    imageRatio: 16 / 9,
+    image: "/projects/SPARCOM.webp",
+    imageAlt: "SPARCOM inventory management system interface.",
+    githubUrl: "",
+    repositoryVisibility: "private",
   },
   {
-    id: "fieldnote",
-    icon: Layers,
-    iconLabel: "Fieldnote",
+    id: "skintology",
+    icon: BrainCircuit,
+    iconLabel: "Skintology",
     title:
-      "A pocket sized research tool for design teams that want to get out of their docs and into the world.",
+      "A web-based expert system for skin type identification and cara recommendations.",
     description:
-      "Capture quotes, tag patterns, and synthesize themes in one place. The interface stays out of the way so the thinking can happen.",
-    meta: "Design Engineer, 2024",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/30310902/file/original-621e7fe47be9d11ee14544456c693bec.png?resize=1024x768&vertical=center",
-    imageAlt: "Fieldnote pocket sized research tool mockup",
+      "Skintology helps users to identify their skin type and explore recomendations for common skin concerns, providing preliminary guidance before consulting a professional. Developed as a final project for the Expert System Course.",
+    techStack:
+      "HTML · CSS · JavaScript · Tailwind",
+    imageRatio: 16 / 9,
+    image: "/projects/Skintology.webp",
+    imageAlt: "Skintology expert system interface.",
+    githubUrl: "https://github.com/FarhanDzakyA/Sistem-Pakar",
+    repositoryVisibility: "public",
   },
   {
-    id: "talkback",
-    icon: Bot,
-    iconLabel: "Talkback",
-    title: "A friendlier interface for talking to language models.",
+    id: "cakescript",
+    icon: Cake,
+    iconLabel: "CakeScript",
+    title:
+      "An online cake store with integrated digital payment.",
     description:
-      "An exploration of how AI chat could feel less like a terminal and more like a conversation with a curious friend.",
-    meta: "Independent Project, 2025",
-    imageRatio: 1024 / 768,
-    image:
-      "https://cdn.dribbble.com/userupload/16560717/file/original-c6f745d50302d66609bfe080f99f5396.png?resize=1024x768&vertical=center",
-    imageAlt: "Talkback friendlier AI chat interface mockup",
+      "CakeScript is an online website that enables customers to order cakes and complete online payments through Midtrans payment gateway integration. Developed as a final project for the Advanced Web Programming Course.",
+    techStack:
+      "Laravel · HTML · CSS · JavaScript · Tailwind · MySQL · Midtrans",
+    imageRatio: 16 / 9,
+    image: "/projects/CakeScript.webp",
+    imageAlt: "CakeScript online cake store interface.",
+    githubUrl: "https://github.com/FarhanDzakyA/CakeScript",
+    repositoryVisibility: "public",
   },
+  {
+    id: "sangu",
+    icon: Wallet,
+    iconLabel: "Sangu",
+    title:
+      "A personal finance management web application for better everyday money management.",
+    description:
+      "Sangu helps users track their income and expenses, plan their saving, and gain a clear understanding of their personal finances through a web application. Developed as a final project for the Web Programming Course.",
+    techStack:
+      "PHP · HTML · CSS · JavaScript · Bootstrap · MySQL",
+    imageRatio: 16 / 9,
+    image: "/projects/Sangu.webp",
+    imageAlt: "Sangu personal finance management interface.",
+    githubUrl: "https://github.com/FarhanDzakyA/Sangu",
+    repositoryVisibility: "public",
+  },
+  {
+    id: "toolventory",
+    icon: Warehouse,
+    iconLabel: "Toolventory",
+    title:
+      "A warehouse management system with inventory reporting and Excel export.",
+    description:
+      "Toolventory simplifies warehouse inventory management through a web application, allowing users to monitor inventory reports and export them in XLSX format. Developed as a final project for the Information Systems Analysis and Design Course.",
+    techStack:
+      "PHP · HTML · CSS · JavaScript · Bootstrap · MySQL",
+    imageRatio: 16 / 9,
+    image: "/projects/Toolventory.webp",
+    imageAlt: "Toolventory warehouse management interface.",
+    githubUrl: "https://github.com/FarhanDzakyA/Project-ADSI",
+    repositoryVisibility: "public",
+  }
 ];
 
 export type ProjectsProps = {
@@ -135,8 +154,7 @@ export function Projects({
               My projects
             </h2>
             <p className="max-w-[33ch] text-[18px] leading-[1.45] tracking-tight text-foreground/65 sm:text-[20px]">
-              From playful experiments to thoughtful systems, a look at the
-              work I&rsquo;m proud to have shipped.
+              A little bit of what I&rsquo;ve been building, learning, and exploring along the way.
             </p>
           </FadeIn>
         ) : null}
@@ -179,7 +197,7 @@ function ProjectCard({
       delay={Math.min(index * 0.06, 0.3)}
       className="mb-6 break-inside-avoid md:mb-7"
     >
-      <article className="project-card flex cursor-pointer flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
+      <article className="project-card flex flex-col gap-4 rounded-3xl border border-foreground/8 bg-background p-3 sm:p-3.5">
         <header className="flex items-center gap-2.5 px-1 pt-2">
           <span className="border-foreground/10 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-background">
             <Icon className="h-3.5 w-3.5 text-foreground" aria-hidden="true" />
@@ -214,9 +232,52 @@ function ProjectCard({
           </p>
         </div>
 
-        <p className="px-1 pb-2 text-[12px] tracking-tight text-foreground/50">
-          {project.meta}
-        </p>
+        <div className="flex flex-wrap gap-1.5 px-1 pb-2">
+          {project.techStack.split(" · ").map((tech) => (
+            <span 
+              key={tech}
+              className="rounded-md border border-foreground/10 bg-foreground/[0.03] px-2 py-1 text-[11px] font-medium text-foreground/65"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        <div className="px-1 pb-1">
+          {project.repositoryVisibility === "public" && project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="focus-ring group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-foreground/10 bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
+            >
+              <Image
+                src="github.svg"
+                alt="GitHub logo"
+                width={18}
+                height={18}
+                className="max-h-[18px] max-w-[18px] shrink-0 object-contain dark:invert"
+                aria-hidden="true"
+              />
+
+              View on GitHub
+
+              <ArrowUpRight 
+                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-foreground/10 bg-background px-4 py-2.5 text-sm font-medium text-foreground/40"
+            >
+              <Lock className="h-4 w-4" aria-hidden="true" />
+
+              {project.repositoryVisibility === "private" ? "Private Repository" : "Source Code Unavailable"}
+            </button>
+          )}
+        </div>
       </article>
     </FadeIn>
   );
