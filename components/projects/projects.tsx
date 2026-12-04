@@ -252,7 +252,7 @@ function ProjectCard({
               className="focus-ring group inline-flex w-full items-center justify-center gap-2 rounded-xl border border-foreground/10 bg-background px-4 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/5"
             >
               <Image
-                src="github.svg"
+                src="/assets/github.svg"
                 alt="GitHub logo"
                 width={18}
                 height={18}
