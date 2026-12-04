@@ -1,25 +1,36 @@
 import type { ReactNode } from "react";
 
 const SKILLS = [
-  "UI/UX Design",
-  "Design Systems",
-  "Prototyping & Motion",
+  "Full-Stack Development",
+  "Backend Development",
   "Frontend Development",
-  "TypeScript & React",
-  "Interaction Design",
-  "Performance Tuning",
-  "Accessibility",
-  "Visual Identity",
+  "RESTful API Development",
+  "Database Design",
+  "Artificial Intelligence",
+  "Machine Learning",
+  "Expert Systems",
+  "API Documentation",
+  "Version Control",
+  "Problem Solving",
+  "Analytical Thinking",
+  "Critical Thinking",
+  "Team Collaboration",
+  "Leadership",
+  "Communication",
+  "Adaptability",
+  "Continuous Learning",
+  "Time Management",
+  "Teaching & Mentoring"
 ];
 
 export function Skills(): ReactNode {
   return (
     <div className="flex flex-col gap-3">
       <h3 className="text-[15px] font-semibold tracking-tight text-foreground">
-        What I do
+        Skills
       </h3>
       <div className="rounded-4xl border border-foreground/5 bg-foreground/2 p-2 sm:p-4 dark:bg-foreground/5">
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap justify gap-3">
           {SKILLS.map((skill) => (
             <span
               key={skill}

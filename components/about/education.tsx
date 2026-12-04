@@ -1,28 +1,20 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 
 type Entry = {
   school: string;
   degree: string;
   period: string;
-  slug?: string;
+  logo?: string;
 };
 
 const ENTRIES: Entry[] = [
   {
-    school: "Rhode Island School of Design",
-    degree: "BFA, Graphic Design",
-    period: "2013 – 2017",
-  },
-  {
-    school: "Stanford University",
-    degree: "HCI Certificate, d.school",
-    period: "2018",
-  },
-  {
-    school: "Bruno Simon's Three.js Journey",
-    degree: "WebGL & Shaders",
-    period: "2022",
-  },
+    school: "University of Lampung",
+    degree: "Bachelor's Degree in Computer Science",
+    period: "2022 – 2026",
+    logo: "/assets/logo-unila.png"
+  }
 ];
 
 const ROW_HEIGHT = 64;
@@ -66,15 +58,18 @@ function SchoolLogo({ entry }: { entry: Entry }): ReactNode {
     <span
       className="border-foreground/15 inline-flex h-12 w-12 shrink-0 items-center justify-center border"
       aria-hidden="true"
-      style={{ borderRadius: 14 }}
+      style={{
+        borderRadius: 14,
+        backgroundColor: entry.logo ? "#FFFFFF" : "transparent"
+      }}
     >
-      {entry.slug ? (
-        <img
-          src={`https://cdn.simpleicons.org/${entry.slug}`}
-          alt=""
-          width={24}
-          height={24}
-          className="h-6 w-6"
+      {entry.logo ? (
+        <Image 
+          src={entry.logo}
+          alt={`Logo for ${entry.school}`}
+          width={32}
+          height={32}
+          className="h-8 w-8 object-contain"
           draggable={false}
         />
       ) : (

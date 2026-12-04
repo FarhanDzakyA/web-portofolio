@@ -2,21 +2,54 @@
 
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { useRef, useSyncExternalStore, type ReactNode } from "react";
+import { CldImage } from 'next-cloudinary';
 
 import { DottedPattern } from "@/components/ui/dotted-pattern";
 
 type Polaroid = {
   id: string;
   rotate: number;
+  image: string;
+  imageAlt: string;
 };
 
 const PHOTOS: Polaroid[] = [
-  { id: "a", rotate: -8 },
-  { id: "b", rotate: 6 },
-  { id: "c", rotate: -4 },
-  { id: "d", rotate: 7 },
-  { id: "e", rotate: -6 },
-  { id: "f", rotate: 5 },
+  {
+    id: "a",
+    rotate: -8,
+    image: "Polaroid_1",
+    imageAlt: "Photo A"
+  },
+  {
+    id: "b",
+    rotate: 6,
+    image: "Polaroid_2",
+    imageAlt: "Photo B"
+  },
+  {
+    id: "c",
+    rotate: -4,
+    image: "Polaroid_3",
+    imageAlt: "Photo C"
+  },
+  {
+    id: "d",
+    rotate: 7,
+    image: "Polaroid_4",
+    imageAlt: "Photo D"
+  },
+  {
+    id: "e",
+    rotate: -6,
+    image: "Polaroid_5",
+    imageAlt: "Photo E"
+  },
+  {
+    id: "f",
+    rotate: 5,
+    image: "Polaroid_6",
+    imageAlt: "Photo F"
+  },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -74,7 +107,21 @@ function PolaroidCard({
       }}
       className="relative aspect-[3/4] w-[clamp(6rem,11vw,9rem)] shrink-0 overflow-hidden rounded-2xl border-6 border-neutral-300/40 bg-white p-1.5 dark:border-white/15 dark:bg-neutral-900"
     >
-      <DottedPattern className="relative h-full w-full overflow-hidden rounded-xl" />
+      <div className="relative h-full w-full overflow-hidden rounded-xl grayscale transition-all duration-500 hover:grayscale-0">
+        <CldImage
+          src={photo.image}
+          width={432}
+          height={576}
+          crop="limit"
+          quality={95}
+          format="jpg"
+          rawTransformations={["cs_srgb"]}
+          loading="eager"
+          className="h-full w-full object-cover object-center"
+          alt={photo.imageAlt}
+          draggable={false}
+        />
+      </div>
     </motion.div>
   );
 }

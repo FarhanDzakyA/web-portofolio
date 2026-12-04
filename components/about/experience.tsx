@@ -3,63 +3,46 @@
 import { ChevronDown } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type ReactNode } from "react";
+import Image from "next/image";
 
 type Entry = {
   company: string;
   role: string;
   period: string;
-  slug?: string;
+  location?: string,
+  logo?: string;
   brand?: string;
 };
 
 const ENTRIES: Entry[] = [
   {
-    company: "Linear",
-    role: "Senior Design Engineer",
-    period: "Mar 2024 – Present",
-    slug: "linear",
-    brand: "#5E6AD2",
+    company: "University of Lampung",
+    role: "Expert Systems TA",
+    period: "Aug 2025 – Dec 2025",
+    location: "Lampung, Indonesia",
+    logo: "/assets/logo-unila.png",
   },
   {
-    company: "Vercel",
-    role: "Product Designer",
-    period: "Aug 2022 – Feb 2024",
-    slug: "vercel",
-    brand: "#0a0a0a",
+    company: "PGNCOM (PT PGAS Telekomunikasi Nusantara)",
+    role: "Backend Developer Intern",
+    period: "Jun 2025 – Aug 2025",
+    location: "Regional Office Lampung — Site Labuhan Maringgai",
+    logo: "/assets/pgn-logo-light.svg",
+    brand: "#0155b5",
   },
   {
-    company: "Stripe",
-    role: "Design Engineer",
-    period: "Jun 2021 – Jul 2022",
-    slug: "stripe",
-    brand: "#635BFF",
+    company: "University of Lampung",
+    role: "Artificial Intellingence TA",
+    period: "Feb 2025 – Jun 2025",
+    location: "Lampung, Indonesia",
+    logo: "/assets/logo-unila.png",
   },
   {
-    company: "Figma",
-    role: "UI Engineer",
-    period: "Sep 2019 – May 2021",
-    slug: "figma",
-    brand: "#A259FF",
-  },
-  {
-    company: "Notion",
-    role: "Product Designer",
-    period: "Jan 2018 – Aug 2019",
-    slug: "notion",
-    brand: "#111111",
-  },
-  {
-    company: "Airbnb",
-    role: "Design Intern",
-    period: "May 2017 – Dec 2017",
-    slug: "airbnb",
-    brand: "#FF5A5F",
-  },
-  {
-    company: "Freelance",
-    role: "Designer & Developer",
-    period: "2015 – 2017",
-    brand: "#0AE448",
+    company: "University of Lampung",
+    role: "Machine Learning TA Coordinator",
+    period: "Feb 2025 – Jun 2025",
+    location: "Lampung, Indonesia",
+    logo: "/assets/logo-unila.png",
   },
 ];
 
@@ -97,7 +80,7 @@ export function Experience(): ReactNode {
           <ul className="flex flex-col gap-2">
             {ENTRIES.map((entry) => (
               <li
-                key={`${entry.company}-${entry.period}`}
+                key={`${entry.company}-${entry.period}-${entry.role}`}
                 className="bg-background border-foreground/5 flex items-center gap-4 rounded-3xl border p-2"
                 style={{ minHeight: ROW_HEIGHT }}
               >
@@ -111,6 +94,11 @@ export function Experience(): ReactNode {
                     <span className="text-foreground/30 mx-2">•</span>
                     <span className="text-foreground/55">{entry.period}</span>
                   </span>
+                  {entry.location ? (
+                    <span className="mt-0.5 text-[13px] tracking-tight text-foreground/50">
+                      {entry.location}
+                    </span>
+                  ) : null}
                 </div>
               </li>
             ))}
@@ -174,16 +162,16 @@ function CompanyLogo({ entry }: { entry: Entry }): ReactNode {
       aria-hidden="true"
       style={{
         borderRadius: 14,
-        ...(entry.slug ? {} : { backgroundColor: entry.brand }),
+        backgroundColor: entry.brand || "#FFFFFF",
       }}
     >
-      {entry.slug ? (
-        <img
-          src={`https://cdn.simpleicons.org/${entry.slug}`}
-          alt=""
-          width={24}
-          height={24}
-          className="h-6 w-6"
+      {entry.logo ? (
+        <Image 
+          src={entry.logo}
+          alt={`Logo for ${entry.company}`}
+          width={32}
+          height={32}
+          className="h-8 w-8 object-contain"
           draggable={false}
         />
       ) : (

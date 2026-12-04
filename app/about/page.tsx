@@ -26,17 +26,25 @@ export default function AboutPage(): ReactNode {
         <FadeIn delay={0.5}>
           <div className="rounded-4xl border border-foreground/5 bg-foreground/1.5 p-8 sm:p-12 dark:bg-foreground/3">
             <h1 className="font-serif text-[1.75rem] font-medium tracking-tight text-foreground sm:text-[2rem]">
-              Hello! I&rsquo;m <span className="border-b border-foreground/30 pb-0.5">Josh Mercer</span>.
+              Hello! I&rsquo;m <span className="border-b border-foreground/30 pb-0.5">Farhan Dzaky Aldias</span>.
             </h1>
             <div className="mt-8 space-y-6 text-[17px] leading-[1.7] tracking-tight text-foreground/75 sm:text-[18px]">
               <p>
-                A <strong className="font-semibold text-foreground">product designer and frontend engineer</strong> passionate about building intuitive, human-centered digital experiences. With a background in <strong className="font-semibold text-foreground">visual craft</strong> and <strong className="font-semibold text-foreground">interaction design</strong>, I bring a unique blend of design thinking and technical execution to every project.
+                A <strong className="font-semibold text-foreground">Computer Science graduate from the University of Lampung</strong> with a{" "}
+                <strong className="font-semibold text-foreground">GPA of 3.84/4.00</strong> and a strong interest in{" "}
+                <strong className="font-semibold text-foreground">Web Development and Artificial Intelligence</strong>.
               </p>
               <p>
-                My journey into design began when I realized how often good user experience was missing from powerful tools. That led me to embrace <strong className="font-semibold text-foreground">user-centered design</strong> as both a mindset and a craft, one that balances clarity, creativity, and functionality.
+                I have experience developing web applications and REST APIs using the{" "}
+                <strong className="font-semibold text-foreground">Laravel framework</strong>, as well as working with programming languages such as PHP and Java.
+                During my academic journey, I served as a{" "}
+                <strong className="font-semibold text-foreground">teaching assistant</strong> for Artificial Intelligence, Machine Learning, and Expert Systems courses.
+                I also took on the role of{" "}
+                <strong className="font-semibold text-foreground">teaching assistant coordinator</strong> for the Machine Learning course.
               </p>
               <p>
-                Currently leading design at small product teams shipping software for <strong className="font-semibold text-foreground">creative professionals</strong>, I&rsquo;m always looking for opportunities to <strong className="font-semibold text-foreground">shape thoughtful interfaces and build scalable design systems</strong>.
+                I see every challenge as an opportunity to grow and learn.
+                I'm eager to explore new technologies, continuously improve my skills, and collaborate on challenging and meaningful projects.
               </p>
             </div>
           </div>
